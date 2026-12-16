@@ -11,17 +11,26 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
-            background-color: #0f0c1b;
+            background-color: #0d0a17;
             color: #e2e8f0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         .royal-gradient {
-            background: linear-gradient(135deg, #2d1b4e 0%, #1a102f 100%);
+            background: linear-gradient(135deg, #281646 0%, #160d29 100%);
+        }
+        .glass-panel {
+            background: rgba(24, 15, 43, 0.85);
+            backdrop-filter: blur(10px);
         }
         .gold-border {
-            border-color: #d4af37;
+            border-color: rgba(212, 175, 55, 0.55);
         }
         .gold-text {
-            color: #d4af37;
+            color: #eab308;
+        }
+        .danger-card {
+            background: linear-gradient(135deg, rgba(127, 29, 29, 0.25) 0%, rgba(22, 13, 41, 0.95) 100%);
+            border: 1px solid rgba(248, 113, 113, 0.35);
         }
     </style>
 </head>
@@ -30,13 +39,15 @@
 
     <!-- Login Section -->
     <div id="login-section" class="flex items-center justify-center min-h-screen p-4">
-        <div class="max-w-md w-full royal-gradient border gold-border rounded-xl shadow-2xl p-8 text-center">
+        <div class="max-w-md w-full royal-gradient border gold-border rounded-2xl shadow-2xl p-8 text-center">
             <div class="mb-6">
-                <i class="fa-solid fa-crown gold-text text-5xl mb-3"></i>
-                <h1 class="text-3xl font-bold text-white">PaglaChat Owner</h1>
+                <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-yellow-500/10 border gold-border flex items-center justify-center">
+                    <i class="fa-solid fa-crown gold-text text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-white tracking-wide">PaglaChat Owner</h1>
                 <p class="text-sm text-gray-400 mt-2">অ্যাডমিন প্যানেলে প্রবেশ করতে আপনার ওনার জিমেইল দিয়ে লগইন করুন</p>
             </div>
-            <button onclick="loginWithGoogle()" class="w-full bg-white text-gray-900 font-semibold py-3 px-4 rounded-lg shadow hover:bg-gray-100 transition flex items-center justify-center space-x-2">
+            <button onclick="loginWithGoogle()" class="w-full bg-white text-gray-900 font-semibold py-3 px-4 rounded-xl shadow hover:bg-gray-100 transition flex items-center justify-center space-x-2">
                 <i class="fa-brands fa-google text-red-500"></i>
                 <span>Sign in with Google</span>
             </button>
@@ -47,24 +58,28 @@
     <div id="dashboard-section" class="hidden flex h-screen overflow-hidden">
         
         <!-- Sidebar Navigation -->
-        <div class="w-64 royal-gradient border-r gold-border flex flex-col justify-between p-4">
+        <div class="w-64 royal-gradient border-r gold-border flex flex-col justify-between p-4 flex-shrink-0">
             <div>
                 <div class="flex items-center space-x-3 mb-8 px-2">
-                    <i class="fa-solid fa-crown gold-text text-2xl"></i>
-                    <span class="text-xl font-bold text-white tracking-wider">PaglaChat Admin</span>
+                    <div class="w-9 h-9 rounded-lg bg-yellow-500/15 border gold-border flex items-center justify-center">
+                        <i class="fa-solid fa-crown gold-text text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-white tracking-wider block leading-tight">PaglaChat Admin</span>
+                        <span class="text-[11px] text-yellow-400/80">Control Center</span>
+                    </div>
                 </div>
-                <nav class="space-y-2">
-                    <button onclick="switchTab('users')" id="nav-users" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg bg-purple-900 text-gold-text font-medium transition"><i class="fa-solid fa-users"></i><span>Users Data</span></button>
-                    <button onclick="switchTab('rooms')" id="nav-rooms" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-door-open"></i><span>Live Rooms</span></button>
-                    <button onclick="switchTab('blocked')" id="nav-blocked" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-ban"></i><span>Blocked Devices</span></button>
-                    <button onclick="switchTab('recharge')" id="nav-recharge" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-wallet"></i><span>Recharge History</span></button>
-                    <button onclick="switchTab('broadcast')" id="nav-broadcast" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-bullhorn"></i><span>Broadcast Message</span></button>
-                    <!-- New Chat Management Button Added Here -->
-                    <button onclick="switchTab('chat')" id="nav-chat" class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-comments"></i><span>Chat Management</span></button>
+                <nav class="space-y-1.5">
+                    <button onclick="switchTab('users')" id="nav-users" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl bg-purple-900 text-gold-text font-medium transition"><i class="fa-solid fa-users w-4"></i><span>Users Data</span></button>
+                    <button onclick="switchTab('rooms')" id="nav-rooms" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-door-open w-4"></i><span>Live Rooms</span></button>
+                    <button onclick="switchTab('blocked')" id="nav-blocked" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-ban w-4"></i><span>Blocked Devices</span></button>
+                    <button onclick="switchTab('recharge')" id="nav-recharge" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-wallet w-4"></i><span>Recharge History</span></button>
+                    <button onclick="switchTab('broadcast')" id="nav-broadcast" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-bullhorn w-4"></i><span>Broadcast Message</span></button>
+                    <button onclick="switchTab('chat')" id="nav-chat" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-300 hover:bg-purple-800 hover:text-white transition"><i class="fa-solid fa-comments w-4"></i><span>Chat Management</span></button>
                 </nav>
             </div>
             <div>
-                <button onclick="logoutAdmin()" class="w-full flex items-center justify-center space-x-2 bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition">
+                <button onclick="logoutAdmin()" class="w-full flex items-center justify-center space-x-2 bg-red-600 hover:bg-red-700 text-white py-2.5 px-4 rounded-xl text-sm font-semibold transition shadow">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     <span>Logout</span>
                 </button>
@@ -74,29 +89,87 @@
         <!-- Main Content Area -->
         <div class="flex-1 flex flex-col overflow-y-auto">
             <!-- Top Header -->
-            <header class="royal-gradient border-b gold-border p-4 flex justify-between items-center shadow-md">
-                <h2 id="page-title" class="text-xl font-bold text-white">Users Management</h2>
+            <header class="royal-gradient border-b gold-border px-6 py-4 flex justify-between items-center shadow-md sticky top-0 z-20">
+                <div class="flex items-center space-x-3">
+                    <h2 id="page-title" class="text-xl font-bold text-white">Users Management</h2>
+                </div>
+                <div class="text-xs text-gray-300 bg-black/30 border border-purple-700/60 px-3 py-1.5 rounded-full">
+                    <i class="fa-solid fa-shield-halved gold-text mr-1"></i> Owner Mode Active
+                </div>
             </header>
 
             <!-- Content Body -->
-            <main class="p-6">
+            <main class="p-6 space-y-6">
 
                 <!-- TAB 1: USERS -->
-                <div id="tab-users" class="tab-content space-y-4">
-                    <div class="flex items-center space-x-2 mb-4">
-                        <input type="text" id="user-search-input" placeholder="Enter User ID / uiD / Name..." class="w-full max-w-md bg-gray-900 border border-purple-700 rounded-lg p-2.5 text-white text-sm focus:outline-none focus:border-gold-text">
-                        <button onclick="searchSpecificUser()" class="bg-purple-700 hover:bg-purple-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">Search User</button>
+                <div id="tab-users" class="tab-content space-y-6">
+
+                    <!-- Global Economy Reset Controls (2 One-Click Buttons) -->
+                    <div class="royal-gradient border gold-border rounded-2xl p-5 shadow-xl">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+                            <div>
+                                <div class="flex items-center space-x-2">
+                                    <i class="fa-solid fa-rotate-left gold-text text-lg"></i>
+                                    <h3 class="text-base font-bold text-white">Global Economy Reset Controls</h3>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-1">এক ক্লিকে সব ইউজারের <span class="text-yellow-300 font-semibold">diamonds</span> অথবা <span class="text-purple-300 font-semibold">vip_xp</span> ফিল্ড <span class="text-white font-bold">0</span> করুন।</p>
+                            </div>
+                            <div id="global-reset-status" class="text-xs font-medium text-yellow-300 bg-black/35 border border-purple-700/60 px-3.5 py-2 rounded-xl">
+                                Ready for action
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Button 1: Reset All Diamonds to 0 -->
+                            <button id="btn-reset-diamonds" onclick="resetAllUsersDiamonds()" class="danger-card hover:border-red-400 rounded-xl p-4 text-left transition flex items-center justify-between group shadow-lg">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-lg">
+                                        <i class="fa-solid fa-gem"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-white group-hover:text-yellow-300 transition">Reset All Users Diamonds (0)</div>
+                                        <div class="text-[11px] text-gray-400 mt-0.5">Field: <code class="text-cyan-300">diamonds</code> → <code class="text-white">0</code> for all users</div>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-lg bg-red-600/90 group-hover:bg-red-500 text-white text-xs font-bold shadow">
+                                    Reset 0
+                                </span>
+                            </button>
+
+                            <!-- Button 2: Reset All VIP XP to 0 -->
+                            <button id="btn-reset-vip-xp" onclick="resetAllUsersVipXp()" class="danger-card hover:border-amber-400 rounded-xl p-4 text-left transition flex items-center justify-between group shadow-lg">
+                                <div class="flex items-center space-x-3.5">
+                                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-300 text-lg">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-white group-hover:text-yellow-300 transition">Reset All Users VIP XP (0)</div>
+                                        <div class="text-[11px] text-gray-400 mt-0.5">Field: <code class="text-amber-300">vip_xp</code> → <code class="text-white">0</code> for all users</div>
+                                    </div>
+                                </div>
+                                <span class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-gray-950 text-xs font-bold shadow">
+                                    Reset 0
+                                </span>
+                            </button>
+                        </div>
                     </div>
+
+                    <!-- User Search Bar -->
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="user-search-input" placeholder="Enter User ID / uiD / Name..." class="w-full max-w-md bg-gray-900 border border-purple-700 rounded-xl p-2.5 text-white text-sm focus:outline-none focus:border-gold-text">
+                        <button onclick="searchSpecificUser()" class="bg-purple-700 hover:bg-purple-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition shadow">Search User</button>
+                    </div>
+
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="users-card-grid">
-                        <p class="text-gray-400 text-sm">সঠিক ইউজার আইডি বা নাম লিখে সার্চ করুন অথবা লোড বাটনে ক্লিক করুন।</p>
+                        <p class="text-gray-400 text-sm">সঠিক ইউজার আইডি বা নাম লিখে সার্চ করুন অথবা উপরের বাটন দিয়ে গ্লোবাল রিসেট করুন।</p>
                     </div>
                 </div>
 
                 <!-- TAB 2: ROOMS -->
                 <div id="tab-rooms" class="tab-content hidden space-y-4">
                     <div class="flex items-center space-x-2 mb-4">
-                        <input type="text" id="room-search-input" placeholder="Enter Room ID..." class="w-full max-w-md bg-gray-900 border border-purple-700 rounded-lg p-2.5 text-white text-sm focus:outline-none focus:border-gold-text">
-                        <button onclick="searchSpecificRoom()" class="bg-purple-700 hover:bg-purple-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition">Search Room</button>
+                        <input type="text" id="room-search-input" placeholder="Enter Room ID..." class="w-full max-w-md bg-gray-900 border border-purple-700 rounded-xl p-2.5 text-white text-sm focus:outline-none focus:border-gold-text">
+                        <button onclick="searchSpecificRoom()" class="bg-purple-700 hover:bg-purple-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition shadow">Search Room</button>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="rooms-card-grid">
                         <p class="text-gray-400 text-sm">রুম আইডি দিয়ে সার্চ করুন।</p>
@@ -113,7 +186,7 @@
                 <!-- TAB 4: RECHARGE HISTORY -->
                 <div id="tab-recharge" class="tab-content hidden space-y-4">
                     <div class="flex items-center space-x-2 mb-4">
-                        <button onclick="loadRechargeHistory()" class="bg-purple-700 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Load Recent History</button>
+                        <button onclick="loadRechargeHistory()" class="bg-purple-700 hover:bg-purple-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition">Load Recent History</button>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="recharge-card-grid">
                         <!-- Loaded on click -->
@@ -122,50 +195,50 @@
 
                 <!-- TAB 5: BROADCAST MESSAGE -->
                 <div id="tab-broadcast" class="tab-content hidden space-y-4 max-w-xl mx-auto">
-                    <div class="royal-gradient border gold-border p-6 rounded-xl shadow-lg">
+                    <div class="royal-gradient border gold-border p-6 rounded-2xl shadow-lg">
                         <h3 class="text-lg font-bold text-white mb-4"><i class="fa-solid fa-paper-plane mr-2 gold-text"></i>Send Announcement to All Users</h3>
                         <div class="space-y-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-300 mb-1">Sender Official ID</label>
-                                <select id="broadcast-sender" class="w-full bg-gray-900 border border-purple-700 rounded-lg p-3 text-white focus:outline-none focus:border-gold-text">
+                                <select id="broadcast-sender" class="w-full bg-gray-900 border border-purple-700 rounded-xl p-3 text-white focus:outline-none focus:border-gold-text">
                                     <option value="paglachat_official">paglachat_official</option>
                                     <option value="978051">978051 (King Hridoy)</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-300 mb-1">Message Title</label>
-                                <input type="text" id="broadcast-title" class="w-full bg-gray-900 border border-purple-700 rounded-lg p-3 text-white focus:outline-none focus:border-gold-text" placeholder="যেমন: জরুরি নোটিশ!">
+                                <input type="text" id="broadcast-title" class="w-full bg-gray-900 border border-purple-700 rounded-xl p-3 text-white focus:outline-none focus:border-gold-text" placeholder="যেমন: জরুরি নোটিশ!">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-300 mb-1">Message Body</label>
-                                <textarea id="broadcast-body" rows="4" class="w-full bg-gray-900 border border-purple-700 rounded-lg p-3 text-white focus:outline-none focus:border-gold-text" placeholder="সকল ইউজারদের জন্য মেসেজ লিখুন..."></textarea>
+                                <textarea id="broadcast-body" rows="4" class="w-full bg-gray-900 border border-purple-700 rounded-xl p-3 text-white focus:outline-none focus:border-gold-text" placeholder="সকল ইউজারদের জন্য মেসেজ লিখুন..."></textarea>
                             </div>
-                            <button onclick="sendBroadcast()" class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-gray-950 font-bold py-3 rounded-lg shadow transition">
+                            <button onclick="sendBroadcast()" class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-gray-950 font-bold py-3 rounded-xl shadow transition">
                                 Send to All Users
                             </button>
                         </div>
                     </div>
                 </div>
 
-<!-- TAB 6: CHAT MANAGEMENT (New Section Added) -->
-<div id="tab-chat" class="tab-content hidden space-y-4">
-    <div class="flex h-[70vh] bg-gray-900 border border-purple-700 rounded-xl overflow-hidden">
-        <!-- Chat List Side -->
-        <div class="w-1/3 border-r border-purple-700 overflow-y-auto" id="chat-list">
-            <p class="p-4 text-gray-400 text-sm">Loading chats...</p>
-        </div>
-        <!-- Active Chat Window -->
-        <div class="w-2/3 flex flex-col">
-            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
-                <p class="text-gray-500 text-center mt-10">কোনো চ্যাট সিলেক্ট করুন রিপ্লাই দেওয়ার জন্য।</p>
-            </div>
-            <div class="p-4 border-t border-purple-700 flex space-x-2">
-                <input type="text" id="admin-reply-input" class="flex-1 bg-gray-800 border border-purple-600 rounded-lg p-2 text-white" placeholder="রিপ্লাই লিখুন...">
-                <button onclick="sendAdminReply()" class="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-gray-950 font-bold px-6 py-2 rounded-lg transition">Send</button>
-            </div>
-        </div>
-    </div>
-</div>
+                <!-- TAB 6: CHAT MANAGEMENT -->
+                <div id="tab-chat" class="tab-content hidden space-y-4">
+                    <div class="flex h-[70vh] bg-gray-900 border border-purple-700 rounded-2xl overflow-hidden shadow-xl">
+                        <!-- Chat List Side -->
+                        <div class="w-1/3 border-r border-purple-700 overflow-y-auto" id="chat-list">
+                            <p class="p-4 text-gray-400 text-sm">Loading chats...</p>
+                        </div>
+                        <!-- Active Chat Window -->
+                        <div class="w-2/3 flex flex-col">
+                            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
+                                <p class="text-gray-500 text-center mt-10">কোনো চ্যাট সিলেক্ট করুন রিপ্লাই দেওয়ার জন্য।</p>
+                            </div>
+                            <div class="p-4 border-t border-purple-700 flex space-x-2">
+                                <input type="text" id="admin-reply-input" class="flex-1 bg-gray-800 border border-purple-600 rounded-xl p-2.5 text-white" placeholder="রিপ্লাই লিখুন...">
+                                <button onclick="sendAdminReply()" class="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-gray-950 font-bold px-6 py-2.5 rounded-xl transition">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
           
             </main>
         </div>
@@ -173,15 +246,15 @@
 
     <!-- Edit Modal -->
     <div id="edit-modal" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center p-4 z-50">
-        <div class="royal-gradient border gold-border rounded-xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="royal-gradient border gold-border rounded-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
             <div class="flex justify-between items-center mb-4">
                 <h3 id="modal-title" class="text-lg font-bold text-white">Edit Record</h3>
                 <button onclick="closeEditModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
             <div id="modal-body" class="space-y-3 text-xs"></div>
             <div class="mt-6 flex space-x-3">
-                <button onclick="saveModalData()" class="flex-1 bg-yellow-600 hover:bg-yellow-700 text-gray-950 font-bold py-2 rounded-lg transition">Save Changes</button>
-                <button onclick="closeEditModal()" class="bg-gray-700 hover:bg-gray-600 text-white py-2 px-4 rounded-lg transition">Cancel</button>
+                <button onclick="saveModalData()" class="flex-1 bg-yellow-600 hover:bg-yellow-700 text-gray-950 font-bold py-2.5 rounded-xl transition">Save Changes</button>
+                <button onclick="closeEditModal()" class="bg-gray-700 hover:bg-gray-600 text-white py-2.5 px-4 rounded-xl transition">Cancel</button>
             </div>
         </div>
     </div>
@@ -207,7 +280,8 @@
 
         const OWNER_EMAIL = "robelmiah2692@gmail.com";
         let currentEditDoc = { collection: '', id: '', data: {} };
-        let activeChatId = ""; // New variable for chat
+        let activeChatId = "";
+        let isGlobalResetRunning = false;
 
         function loginWithGoogle() {
             const provider = new firebase.auth.GoogleAuthProvider();
@@ -250,15 +324,94 @@
                 'blocked': 'Blocked Devices Control',
                 'recharge': 'Recharge History Log',
                 'broadcast': 'Broadcast Message System',
-                'chat': 'Official Chat Management' // Added chat title
+                'chat': 'Official Chat Management'
             };
             document.getElementById('page-title').innerText = titles[tabName];
 
             if (tabName === 'blocked') {
                 loadBlockedDevices();
             } else if (tabName === 'chat') {
-                loadChatThreads(); // Load chats when tab is clicked
+                loadChatThreads();
             }
+        }
+
+        // --- ONE-CLICK GLOBAL RESET FUNCTIONS (diamonds & vip_xp) ---
+        function setGlobalResetButtonsDisabled(disabled) {
+            isGlobalResetRunning = disabled;
+            const btnDiamonds = document.getElementById('btn-reset-diamonds');
+            const btnVipXp = document.getElementById('btn-reset-vip-xp');
+            if (btnDiamonds) btnDiamonds.disabled = disabled;
+            if (btnVipXp) btnVipXp.disabled = disabled;
+        }
+
+        function setGlobalResetStatus(text, isError = false) {
+            const statusEl = document.getElementById('global-reset-status');
+            if (!statusEl) return;
+            statusEl.innerText = text;
+            statusEl.className = isError
+                ? "text-xs font-semibold text-red-300 bg-red-950/70 border border-red-700 px-3.5 py-2 rounded-xl"
+                : "text-xs font-medium text-yellow-300 bg-black/35 border border-purple-700/60 px-3.5 py-2 rounded-xl";
+        }
+
+        async function resetAllUsersFieldToZero(fieldName, displayLabel) {
+            if (isGlobalResetRunning) {
+                alert("একটি রিসেট প্রসেস ইতিমধ্যে চলছে, অনুগ্রহ করে অপেক্ষা করুন।");
+                return;
+            }
+
+            const confirmed = confirm(
+                `আপনি কি নিশ্চিত যে সকল ইউজারের "${fieldName}" (${displayLabel}) ফিল্ডের মান 0 করতে চান?\nএই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।`
+            );
+            if (!confirmed) return;
+
+            setGlobalResetButtonsDisabled(true);
+            setGlobalResetStatus(`Resetting ${fieldName} to 0...`);
+
+            try {
+                const snapshot = await db.collection("users").get();
+                if (snapshot.empty) {
+                    setGlobalResetStatus("No users found to reset.");
+                    alert("কোনো ইউজার পাওয়া যায়নি!");
+                    return;
+                }
+
+                let batch = db.batch();
+                let batchCount = 0;
+                let totalUpdated = 0;
+
+                for (const doc of snapshot.docs) {
+                    batch.update(doc.ref, { [fieldName]: 0 });
+                    batchCount++;
+                    totalUpdated++;
+
+                    if (batchCount >= 450) {
+                        await batch.commit();
+                        setGlobalResetStatus(`Updated ${totalUpdated} / ${snapshot.size} users...`);
+                        batch = db.batch();
+                        batchCount = 0;
+                    }
+                }
+
+                if (batchCount > 0) {
+                    await batch.commit();
+                }
+
+                setGlobalResetStatus(`Done! ${totalUpdated} users ${fieldName} set to 0.`);
+                alert(`সফলভাবে ${totalUpdated} জন ইউজারের ${displayLabel} (${fieldName}) 0 করা হয়েছে!`);
+            } catch (err) {
+                setGlobalResetStatus(`Error resetting ${fieldName}`, true);
+                alert("ত্রুটি: " + err.message);
+            } finally {
+                setGlobalResetButtonsDisabled(false);
+            }
+        }
+
+        function resetAllUsersDiamonds() {
+            resetAllUsersFieldToZero("diamonds", "Diamonds");
+        }
+
+        function resetAllUsersVipXp() {
+            resetAllUsersFieldToZero("vip_xp", "VIP XP");
         }
 
         function searchSpecificUser() {
@@ -306,6 +459,7 @@
                             <p><strong class="gold-text">uiD:</strong> ${u.uiD || id}</p>
                             <p><strong class="gold-text">Name:</strong> ${u.name || 'N/A'}</p>
                             <p><strong class="gold-text">Diamonds:</strong> 💎 ${u.diamonds || 0}</p>
+                            <p><strong class="gold-text">VIP XP:</strong> ⚡ ${u.vip_xp || 0}</p>
                             <p><strong class="gold-text">Agency Wallet:</strong> ${u.agency_wallet || 0}</p>
                             <p><strong class="gold-text">Email:</strong> ${u.email || 'N/A'}</p>
                             <p><strong class="gold-text">Device ID:</strong> ${u.deviceId || 'N/A'}</p>
@@ -565,125 +719,116 @@
             }
         }
 
-        // --- NEW CHAT MANAGEMENT FUNCTIONS ADDED BELOW ---
-        
-       let activeUserId = "";
+        // --- CHAT MANAGEMENT FUNCTIONS ---
+        let activeUserId = "";
 
-    // চ্যাট লিস্ট লোড করার ফাংশন (ইনডেক্স ও ফিল্টার ইরর দূর করার জন্য)
-    function loadChatThreads() {
-        const list = document.getElementById('chat-list');
-        if (!list) return;
+        function loadChatThreads() {
+            const list = document.getElementById('chat-list');
+            if (!list) return;
 
-        db.collection("chats").onSnapshot(snapshot => {
-            list.innerHTML = "";
-            if (snapshot.empty) {
-                list.innerHTML = `<p class="p-4 text-gray-400 text-sm">কোনো চ্যাট পাওয়া যায়নি।</p>`;
-                return;
-            }
-            
-            let chatsArray = [];
-            snapshot.forEach(doc => {
-                if (doc.id.includes("paglachat_official")) {
-                    const data = doc.data();
-                    chatsArray.push({
-                        id: doc.id,
-                        data: data,
-                        timestamp: data.lastMessageTimestamp ? data.lastMessageTimestamp.toMillis() : 0
-                    });
-                }
-            });
-
-            if (chatsArray.length === 0) {
-                list.innerHTML = `<p class="p-4 text-gray-400 text-sm">কোনো অফিশিয়াল চ্যাট নেই।</p>`;
-                return;
-            }
-
-            // লেটেস্ট মেসেজ অনুযায়ী সাজানো (নতুনগুলো উপরে থাকবে)
-            chatsArray.sort((a, b) => b.timestamp - a.timestamp);
-
-            chatsArray.forEach(chat => {
-                const docId = chat.id;
-                const data = chat.data;
-                
-                // দুই রকম ফরম্যাট থেকে নির্ভুলভাবে ইউজার আইডি বের করা
-                let userId = "";
-                if (docId.startsWith("paglachat_official_")) {
-                    userId = docId.replace("paglachat_official_", "");
-                } else if (docId.endsWith("_paglachat_official")) {
-                    userId = docId.replace("_paglachat_official", "");
+            db.collection("chats").onSnapshot(snapshot => {
+                list.innerHTML = "";
+                if (snapshot.empty) {
+                    list.innerHTML = `<p class="p-4 text-gray-400 text-sm">কোনো চ্যাট পাওয়া যায়নি।</p>`;
+                    return;
                 }
                 
-                list.innerHTML += `
-                    <div onclick="openChat('${docId}', '${userId}')" class="p-4 border-b border-purple-800 hover:bg-purple-900 cursor-pointer transition">
-                        <h4 class="text-white font-bold text-sm">User ID: ${userId}</h4>
-                        <p class="text-gray-400 text-xs truncate">${data.lastMessage || ''}</p>
-                    </div>
-                `;
-            });
-        }, err => {
-            console.error("Error loading chats:", err);
-            list.innerHTML = `<p class="p-4 text-red-400 text-sm">Error loading chats.</p>`;
-        });
-    }
+                let chatsArray = [];
+                snapshot.forEach(doc => {
+                    if (doc.id.includes("paglachat_official")) {
+                        const data = doc.data();
+                        chatsArray.push({
+                            id: doc.id,
+                            data: data,
+                            timestamp: data.lastMessageTimestamp ? data.lastMessageTimestamp.toMillis() : 0
+                        });
+                    }
+                });
 
-    // নির্দিষ্ট চ্যাট ওপেন করা এবং লাইভ মেসেজ দেখা
-    function openChat(chatId, userId) {
-        activeChatId = chatId;
-        activeUserId = userId;
-        const msgDiv = document.getElementById('chat-messages');
-        if (!msgDiv) return;
+                if (chatsArray.length === 0) {
+                    list.innerHTML = `<p class="p-4 text-gray-400 text-sm">কোনো অফিশিয়াল চ্যাট নেই।</p>`;
+                    return;
+                }
 
-        msgDiv.innerHTML = "<p class='text-gray-400 text-center mt-4'>Loading messages...</p>";
+                chatsArray.sort((a, b) => b.timestamp - a.timestamp);
 
-        db.collection("chats").doc(chatId).collection("messages")
-          .orderBy("timestamp", "asc")
-          .onSnapshot(snapshot => {
-            msgDiv.innerHTML = "";
-            if (snapshot.empty) {
-                msgDiv.innerHTML = "<p class='text-gray-500 text-center mt-10'>এই চ্যাটে কোনো মেসেজ নেই।</p>";
-                return;
-            }
-            snapshot.forEach(doc => {
-                const m = doc.data();
-                const isMine = m.senderId === "paglachat_official";
-                msgDiv.innerHTML += `
-                    <div class="${isMine ? 'text-right' : 'text-left'}">
-                        <div class="inline-block px-4 py-2 rounded-lg text-sm mt-1 max-w-[80%] ${isMine ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-950 font-medium' : 'bg-purple-800 text-white'}">
-                            ${m.message}
+                chatsArray.forEach(chat => {
+                    const docId = chat.id;
+                    const data = chat.data;
+                    
+                    let userId = "";
+                    if (docId.startsWith("paglachat_official_")) {
+                        userId = docId.replace("paglachat_official_", "");
+                    } else if (docId.endsWith("_paglachat_official")) {
+                        userId = docId.replace("_paglachat_official", "");
+                    }
+                    
+                    list.innerHTML += `
+                        <div onclick="openChat('${docId}', '${userId}')" class="p-4 border-b border-purple-800 hover:bg-purple-900 cursor-pointer transition">
+                            <h4 class="text-white font-bold text-sm">User ID: ${userId}</h4>
+                            <p class="text-gray-400 text-xs truncate">${data.lastMessage || ''}</p>
                         </div>
-                    </div>
-                `;
+                    `;
+                });
+            }, err => {
+                console.error("Error loading chats:", err);
+                list.innerHTML = `<p class="p-4 text-red-400 text-sm">Error loading chats.</p>`;
             });
-            msgDiv.scrollTop = msgDiv.scrollHeight;
-        });
-    }
+        }
 
-    // অ্যাডমিন হিসেবে নির্দিষ্ট ইউজারকে লাইভ রিপ্লাই পাঠানো
-    function sendAdminReply() {
-        const inputElem = document.getElementById('admin-reply-input');
-        if (!inputElem) return;
-        const text = inputElem.value.trim();
-        
-        if (!activeChatId || !activeUserId || !text) return;
+        function openChat(chatId, userId) {
+            activeChatId = chatId;
+            activeUserId = userId;
+            const msgDiv = document.getElementById('chat-messages');
+            if (!msgDiv) return;
 
-        // সাব-লেকশনে মেসেজ যোগ করা
-        db.collection("chats").doc(activeChatId).collection("messages").add({
-            senderId: "paglachat_official",
-            receiverId: activeUserId,
-            message: text,
-            timestamp: firebase.firestore.FieldValue.serverTimestamp()
-        });
+            msgDiv.innerHTML = "<p class='text-gray-400 text-center mt-4'>Loading messages...</p>";
 
-        // মেইন চ্যাট ডকুমেন্ট আপডেট করা
-        db.collection("chats").doc(activeChatId).update({
-            lastMessage: text,
-            lastMessageTimestamp: firebase.firestore.FieldValue.serverTimestamp(),
-            [`unReadCount_${activeUserId}`]: firebase.firestore.FieldValue.increment(1)
-        });
+            db.collection("chats").doc(chatId).collection("messages")
+              .orderBy("timestamp", "asc")
+              .onSnapshot(snapshot => {
+                msgDiv.innerHTML = "";
+                if (snapshot.empty) {
+                    msgDiv.innerHTML = "<p class='text-gray-500 text-center mt-10'>এই চ্যাটে কোনো মেসেজ নেই।</p>";
+                    return;
+                }
+                snapshot.forEach(doc => {
+                    const m = doc.data();
+                    const isMine = m.senderId === "paglachat_official";
+                    msgDiv.innerHTML += `
+                        <div class="${isMine ? 'text-right' : 'text-left'}">
+                            <div class="inline-block px-4 py-2 rounded-lg text-sm mt-1 max-w-[80%] ${isMine ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-gray-950 font-medium' : 'bg-purple-800 text-white'}">
+                                ${m.message}
+                            </div>
+                        </div>
+                    `;
+                });
+                msgDiv.scrollTop = msgDiv.scrollHeight;
+            });
+        }
 
-        inputElem.value = "";
-    }
-        
+        function sendAdminReply() {
+            const inputElem = document.getElementById('admin-reply-input');
+            if (!inputElem) return;
+            const text = inputElem.value.trim();
+            
+            if (!activeChatId || !activeUserId || !text) return;
+
+            db.collection("chats").doc(activeChatId).collection("messages").add({
+                senderId: "paglachat_official",
+                receiverId: activeUserId,
+                message: text,
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            db.collection("chats").doc(activeChatId).update({
+                lastMessage: text,
+                lastMessageTimestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                [`unReadCount_${activeUserId}`]: firebase.firestore.FieldValue.increment(1)
+            });
+
+            inputElem.value = "";
+        }
     </script>
 </body>
 
