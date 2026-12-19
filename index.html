@@ -32,6 +32,18 @@
             background: linear-gradient(135deg, rgba(127, 29, 29, 0.25) 0%, rgba(22, 13, 41, 0.95) 100%);
             border: 1px solid rgba(248, 113, 113, 0.35);
         }
+        .ring-progress {
+            transition: stroke-dashoffset 0.55s ease, stroke 0.3s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .live-dot {
+            animation: livePulse 1.6s infinite;
+        }
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
     </style>
 </head>
 
@@ -100,6 +112,67 @@
 
             <!-- Content Body -->
             <main class="p-6 space-y-6">
+
+                <!-- LIVE STATS BAR (Always Visible Across Tabs) -->
+                <section class="royal-gradient border gold-border rounded-2xl p-5 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot inline-block"></span>
+                            <h3 class="text-base font-bold text-white tracking-wide">Live Platform Stats</h3>
+                        </div>
+                        <span id="live-stats-sync-label" class="text-xs text-emerald-300 bg-black/35 border border-emerald-500/30 px-3 py-1 rounded-full">
+                            Realtime Firestore Sync
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Total Users Round Progress Card -->
+                        <div class="glass-panel border border-purple-700/70 rounded-2xl p-4 flex items-center justify-between shadow-lg">
+                            <div class="flex items-center space-x-4">
+                                <div class="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
+                                    <svg class="w-20 h-20" viewBox="0 0 84 84">
+                                        <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(148, 163, 184, 0.18)" stroke-width="7"></circle>
+                                        <circle id="users-ring-circle" class="ring-progress" cx="42" cy="42" r="34" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="213.63"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                        <span id="users-ring-percent" class="text-xs font-extrabold text-sky-300">0%</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Total Users</div>
+                                    <div id="live-total-users" class="text-3xl font-extrabold text-white mt-0.5">0</div>
+                                    <div id="users-delta-badge" class="text-[11px] text-gray-400 mt-1">Waiting for live data...</div>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300">
+                                <i class="fa-solid fa-users text-lg"></i>
+                            </div>
+                        </div>
+
+                        <!-- Total Rooms Round Progress Card -->
+                        <div class="glass-panel border border-purple-700/70 rounded-2xl p-4 flex items-center justify-between shadow-lg">
+                            <div class="flex items-center space-x-4">
+                                <div class="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
+                                    <svg class="w-20 h-20" viewBox="0 0 84 84">
+                                        <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(148, 163, 184, 0.18)" stroke-width="7"></circle>
+                                        <circle id="rooms-ring-circle" class="ring-progress" cx="42" cy="42" r="34" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="213.63"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                        <span id="rooms-ring-percent" class="text-xs font-extrabold text-yellow-300">0%</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-wider text-gray-400 font-semibold">Total Rooms</div>
+                                    <div id="live-total-rooms" class="text-3xl font-extrabold text-white mt-0.5">0</div>
+                                    <div id="rooms-delta-badge" class="text-[11px] text-gray-400 mt-1">Waiting for live data...</div>
+                                </div>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-yellow-500/15 border border-yellow-400/30 flex items-center justify-center text-yellow-300">
+                                <i class="fa-solid fa-door-open text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
                 <!-- TAB 1: USERS -->
                 <div id="tab-users" class="tab-content space-y-6">
@@ -283,6 +356,117 @@
         let activeChatId = "";
         let isGlobalResetRunning = false;
 
+        // --- LIVE STATS STATE ---
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 34; // r = 34 -> 213.63
+        let liveStatsStarted = false;
+        let prevUsersCount = null;
+        let prevRoomsCount = null;
+        let usersStatsUnsub = null;
+        let roomsStatsUnsub = null;
+
+        function updateRoundProgress(circleId, percentId, currentCount, baseTarget) {
+            const circle = document.getElementById(circleId);
+            const percentEl = document.getElementById(percentId);
+            if (!circle || !percentEl) return;
+
+            const safeCount = Math.max(0, Number(currentCount) || 0);
+            const dynamicTarget = safeCount <= baseTarget
+                ? baseTarget
+                : Math.pow(10, Math.ceil(Math.log10(safeCount + 1)));
+
+            const ratio = safeCount === 0 ? 0 : Math.min(1, safeCount / dynamicTarget);
+            const pct = safeCount === 0 ? 0 : Math.max(1, Math.round(ratio * 100));
+            const offset = RING_CIRCUMFERENCE * (1 - ratio);
+
+            circle.style.strokeDasharray = RING_CIRCUMFERENCE.toFixed(2);
+            circle.style.strokeDashoffset = offset.toFixed(2);
+            percentEl.innerText = `${pct}%`;
+        }
+
+        function formatDeltaText(prevVal, nextVal, unitLabel) {
+            if (prevVal === null) {
+                return `Live ${unitLabel} synced`;
+            }
+            const diff = nextVal - prevVal;
+            if (diff > 0) {
+                return `▲ +${diff} ${unitLabel} added`;
+            }
+            if (diff < 0) {
+                return `▼ ${diff} ${unitLabel} removed`;
+            }
+            return `No change (${unitLabel})`;
+        }
+
+        function startLiveStatsListeners() {
+            if (liveStatsStarted) return;
+            liveStatsStarted = true;
+
+            updateRoundProgress('users-ring-circle', 'users-ring-percent', 0, 1000);
+            updateRoundProgress('rooms-ring-circle', 'rooms-ring-percent', 0, 100);
+
+            usersStatsUnsub = db.collection("users").onSnapshot((snapshot) => {
+                const count = snapshot.size;
+                const countEl = document.getElementById('live-total-users');
+                const badgeEl = document.getElementById('users-delta-badge');
+
+                if (countEl) countEl.innerText = count.toLocaleString();
+                updateRoundProgress('users-ring-circle', 'users-ring-percent', count, 1000);
+
+                if (badgeEl) {
+                    const deltaText = formatDeltaText(prevUsersCount, count, 'users');
+                    badgeEl.innerText = deltaText;
+                    badgeEl.className = prevUsersCount !== null && count > prevUsersCount
+                        ? "text-[11px] text-emerald-400 font-semibold mt-1"
+                        : prevUsersCount !== null && count < prevUsersCount
+                            ? "text-[11px] text-rose-400 font-semibold mt-1"
+                            : "text-[11px] text-gray-400 mt-1";
+                }
+                prevUsersCount = count;
+            }, (err) => {
+                const syncEl = document.getElementById('live-stats-sync-label');
+                if (syncEl) syncEl.innerText = "Users sync error";
+                console.error("Live users stats error:", err);
+            });
+
+            roomsStatsUnsub = db.collection("rooms").onSnapshot((snapshot) => {
+                const count = snapshot.size;
+                const countEl = document.getElementById('live-total-rooms');
+                const badgeEl = document.getElementById('rooms-delta-badge');
+
+                if (countEl) countEl.innerText = count.toLocaleString();
+                updateRoundProgress('rooms-ring-circle', 'rooms-ring-percent', count, 100);
+
+                if (badgeEl) {
+                    const deltaText = formatDeltaText(prevRoomsCount, count, 'rooms');
+                    badgeEl.innerText = deltaText;
+                    badgeEl.className = prevRoomsCount !== null && count > prevRoomsCount
+                        ? "text-[11px] text-emerald-400 font-semibold mt-1"
+                        : prevRoomsCount !== null && count < prevRoomsCount
+                            ? "text-[11px] text-rose-400 font-semibold mt-1"
+                            : "text-[11px] text-gray-400 mt-1";
+                }
+                prevRoomsCount = count;
+            }, (err) => {
+                const syncEl = document.getElementById('live-stats-sync-label');
+                if (syncEl) syncEl.innerText = "Rooms sync error";
+                console.error("Live rooms stats error:", err);
+            });
+        }
+
+        function stopLiveStatsListeners() {
+            if (usersStatsUnsub) {
+                usersStatsUnsub();
+                usersStatsUnsub = null;
+            }
+            if (roomsStatsUnsub) {
+                roomsStatsUnsub();
+                roomsStatsUnsub = null;
+            }
+            liveStatsStarted = false;
+            prevUsersCount = null;
+            prevRoomsCount = null;
+        }
+
         function loginWithGoogle() {
             const provider = new firebase.auth.GoogleAuthProvider();
             auth.signInWithPopup(provider).then((result) => {
@@ -298,10 +482,12 @@
         function checkAdminAccess() {
             document.getElementById('login-section').classList.add('hidden');
             document.getElementById('dashboard-section').classList.remove('hidden');
+            startLiveStatsListeners();
             switchTab('users');
         }
 
         function logoutAdmin() {
+            stopLiveStatsListeners();
             auth.signOut().then(() => {
                 location.reload();
             });
